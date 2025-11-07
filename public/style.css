@@ -1,0 +1,121 @@
+/* Core look (kept from your template) */
+:root{
+  --primary:#004aad;
+  --accent:#fcb900;
+  --dark:#0a0a0a;
+  --muted:#6b7280;
+  --bg:#f4f7fc;
+  --white:#ffffff;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color:#111827;
+}
+
+/* NAV */
+nav{
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top:0;
+  z-index: 50;
+}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+.nav__header{display:flex;gap:1rem;align-items:center}
+.nav__menu__btn{display:none;cursor:pointer}
+.nav__links{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0}
+.nav__links a{color:#fff;text-decoration:none;font-weight:500}
+.nav__links a.active{border-bottom:2px solid var(--accent)}
+.nav__btns .btn{background:var(--accent);color:#1f2937;padding:.6rem 1rem;border:none;border-radius:8px;text-decoration:none;}
+
+/* MOBILE NAV */
+@media (max-width: 900px){
+  .nav__menu__btn{display:block}
+  .nav__links{
+    position: fixed;
+    top:64px; left:0; right:0;
+    background: var(--primary);
+    flex-direction: column;
+    display:none;
+    padding:1rem 2rem;
+  }
+  .nav__links.open{display:flex}
+}
+
+/* HEADER */
+.header__container{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:2rem;
+  padding: 2rem min(5vw, 48px);
+}
+.header__content p{color:var(--accent);letter-spacing:.15em;font-weight:600}
+.header__content h1{font-size:clamp(1.6rem, 3vw, 2.7rem);margin:.5rem 0 1rem}
+.header__btns{display:flex;gap:1rem;align-items:center}
+.header__btns .btn{background:var(--accent);color:#1f2937;border-radius:10px;padding:.8rem 1.2rem;}
+
+/* CARDS / SECTIONS */
+.section__container{padding: 3rem min(5vw, 48px)}
+.section__header{font-size:1.8rem;margin:0 0 .5rem}
+.section__description{color:var(--muted);margin-bottom:2rem}
+
+.destination__grid, .about__grid, .journey__grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:1.25rem;
+}
+.destination__card, .about__card, .journey__card{
+  background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.06)
+}
+.destination__card img{width:100%;height:180px;object-fit:cover}
+.destination__card__details{display:flex;justify-content:space-between;align-items:center;padding:1rem}
+.pill{background:var(--accent);color:#111827;padding:.3rem .6rem;border-radius:999px;font-weight:700}
+
+/* Showcase */
+.showcase__container{display:grid;grid-template-columns: 1fr 1fr;gap:2rem;align-items:center}
+.showcase__image img{width:100%;border-radius:16px}
+.showcase__btn .btn{display:inline-flex;gap:.5rem;align-items:center;background:var(--accent);color:#111827;border-radius:10px;padding:.8rem 1.2rem}
+
+/* Stats */
+.banner__container{display:grid;grid-template-columns: repeat(3,1fr);gap:1rem}
+.banner__card{background:#fff;text-align:center;border-radius:16px;padding:1.5rem;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.banner__card h4{margin:0;font-size:1.6rem}
+
+/* Booking Form */
+.booking__form{
+  background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.06);
+  padding:1.5rem;max-width:860px;margin:0 auto;
+}
+.form__grid{display:grid;grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));gap:1rem}
+.form__group{display:flex;flex-direction:column;gap:.4rem}
+.form__group input, .form__group select{
+  border:1px solid #e5e7eb;border-radius:10px;padding:.7rem .9rem;outline:none
+}
+.fare__note{margin-top:1rem;color:#6b7280}
+
+/* Admin Table */
+.table__wrap{background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.06);padding:1rem}
+.table__head{background: var(--primary);color:#fff}
+
+/* Footer */
+footer{background:#0b1d3a;color:#fff}
+.footer__container{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px,1fr));gap:1.25rem}
+.footer__logo .logo{color:#fff;text-decoration:none;font-weight:700}
+.footer__links{list-style:none;margin:0;padding:0}
+.footer__links li{margin:.4rem 0}
+.footer__links a{color:#cbd5e1;text-decoration:none}
+.footer__socials{display:flex;gap:.8rem;list-style:none;padding:0}
+.footer__bar{text-align:center;padding:1rem;color:#93a4c7;border-top:1px solid rgba(255,255,255,.08)}
+
+/* Buttons */
+.btn{background:var(--accent);color:#111827;border:none;cursor:pointer;text-decoration:none;padding:.7rem 1rem;border-radius:10px;font-weight:700}
+.btn:focus{outline:2px solid #1118271a}
